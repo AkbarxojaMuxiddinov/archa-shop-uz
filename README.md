@@ -1,4 +1,4 @@
-# Nodir Archa
+# Archa Shop UZ
 
 A bilingual nursery catalog and landscape portfolio built with Django and Django REST Framework.
 
@@ -33,8 +33,8 @@ The website uses Django templates and DRF serializers to render database content
 Use Python 3.10 or newer. The following commands work in Windows PowerShell.
 
 ```powershell
-git clone https://github.com/AkbarxojaMuxiddinov/nodir-archa-catalog.git
-cd nodir-archa-catalog
+git clone https://github.com/AkbarxojaMuxiddinov/archa-shop-uz.git
+cd archa-shop-uz
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe manage.py migrate
