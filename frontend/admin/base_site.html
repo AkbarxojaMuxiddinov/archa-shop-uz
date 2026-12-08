@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} · Nodir Archa{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'frontend/admin.css' %}">{% endblock %}
+{% block extrahead %}{{ block.super }}<script src="{% static 'frontend/admin.js' %}" defer></script>{% endblock %}
+{% block branding %}<div id="site-name"><a class="admin-brand" href="{% url 'admin:index' %}"><img src="{% static 'frontend/admin-logo.webp' %}" alt="Nodir Archa"><span>Boshqaruv paneli</span></a></div>{% endblock %}

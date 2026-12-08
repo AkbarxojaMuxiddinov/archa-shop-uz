@@ -1,0 +1,371 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nodir Archa · Pitomnik</title>
+<link rel="stylesheet" href="{% static 'frontend/styles.css' %}">{% if c.favicon %}<link rel="icon" href="{{ c.favicon }}">{% endif %}<header>
+<div class="wrap">
+<a class="brand" href="#home">{% if c.logo %}<img src="{{ c.logo }}" alt="{{ c.name }}">{% else %}Nodir Archa{% endif %}</a>
+<nav id="menu">
+<a href="#catalog">
+<span data-ru="Каталог">Katalog</span>
+</a>
+<a href="#projects">
+<span data-ru="Проекты">Loyihalar</span>
+</a>
+<a href="#reels">
+<span data-ru="Наши Reels">Bizning Reels</span>
+</a>
+<a href="#contact">
+<span data-ru="Контакты">Aloqa</span>
+</a>
+</nav>
+<div class="contacts">
+<a href="tel:{{ c.phone|cut:' ' }}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 3l4 1 1 5-3 1c2 4 4 6 8 7l1-3 5 1 0 4c0 4-7 3-12-2S0 4 5 3z"/>
+</svg>{{ c.phone }}</a>
+<a href="{{ c.telegram_url }}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M2 11L22 3l-4 18-6-5-3 3v-6l9-7-11 6z"/>
+</svg>Telegram</a>
+<a href="{% if c.map_url %}{{ c.map_url }}{% else %}https://www.google.com/maps/search/?api=1&amp;query={{ c.address|urlencode }}{% endif %}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0z M14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0z"/>
+</svg>
+<span>{{ c.address }}</span>
+</a>
+</div>
+<div class="langs">
+<button data-lang="uz" aria-pressed="true">UZ</button>
+<button data-lang="ru" aria-pressed="false">RU</button>
+</div>
+<a class="headtg" href="{{ c.telegram_url }}" aria-label="Telegram">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path fill="currentColor" d="M2 10.5 22 3l-4 18-6.5-5-3.5 3 .6-6.5L18 6.5 7 12.3z"/>
+</svg>
+</a>
+<button class="burger" aria-label="Menyu" aria-controls="menu" aria-expanded="false">☰</button>
+</div>
+</header>
+<main class="wrap">
+<section id="home">
+<div class="garden">
+<div class="intro">
+<h1>
+<span data-ru="Сад вашей мечты">Orzuingizdagi bog‘ni</span> <em>
+<span data-ru="создадим вместе">birga yaratamiz</span>
+</em>
+</h1>
+<p>
+<span data-ru="Выберите растения в питомнике и напишите в Telegram. Доставим и посадим по Ташкенту.">Pitomnikdan tanlang, Telegramda yozing. Toshkent bo‘ylab yetkazib, ekib beramiz.</span>
+</p>
+<div class="actions">
+<a class="button" href="#catalog">
+<span data-ru="Открыть каталог">Katalogni ko‘rish</span>
+</a>
+<a class="button outline" href="{{ c.telegram_url }}">➤ &nbsp;<span data-ru="Написать в Telegram">Telegramda yozish</span>
+</a>
+</div>
+</div>{% if featured or c.hero_image %}<a class="mosaic courtyard" href="#projects">
+<picture style="display:contents">{% if c.mobile_hero_image %}<source media="(max-width:720px)" srcset="{{ c.mobile_hero_image }}">{% endif %}<img style="grid-row:span 2" src="{% firstof c.hero_image featured.image %}" alt="{{ featured.title }}">
+</picture>{% if c.homepage_image_2 %}<img src="{{ c.homepage_image_2 }}" alt="">{% elif featured.images.0 %}<img src="{{ featured.images.0.image }}" alt="">{% endif %}{% if c.homepage_image_3 %}<img src="{{ c.homepage_image_3 }}" alt="">{% elif featured.images.1 %}<img src="{{ featured.images.1.image }}" alt="">{% endif %}<span class="projectlabel" data-ru="Наш проект">Bizning loyiha</span>
+</a>{% endif %}</div>
+<div class="jump">
+<a href="#catalog">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
+</svg>
+<span data-ru="Каталог">Katalog</span>
+</a>
+<a href="#projects">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 20C2 8 10 4 21 3c-1 11-5 17-14 14 M4 21l11-11"/>
+</svg>
+<span data-ru="Проекты">Loyihalar</span>
+</a>
+<a href="#reels">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0z M10 8l6 4-6 4z"/>
+</svg>
+<span data-ru="Наши Reels">Bizning Reels</span>
+</a>
+</div>
+<div class="quick">
+<span data-ru="Быстрая связь">Tez aloqa</span>
+<div class="contacts">
+<a href="tel:{{ c.phone|cut:' ' }}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 3l4 1 1 5-3 1c2 4 4 6 8 7l1-3 5 1 0 4c0 4-7 3-12-2S0 4 5 3z"/>
+</svg>{{ c.phone }}</a>
+<a href="{{ c.telegram_url }}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M2 11L22 3l-4 18-6-5-3 3v-6l9-7-11 6z"/>
+</svg>Telegram</a>
+<a href="{% if c.map_url %}{{ c.map_url }}{% else %}https://www.google.com/maps/search/?api=1&amp;query={{ c.address|urlencode }}{% endif %}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0z M14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0z"/>
+</svg>
+<span>{{ c.address }}</span>
+</a>
+</div>
+</div>
+</section>
+<section id="catalog" class="page" hidden>
+<div class="bar">
+<h1>
+<span data-ru="Каталог">Katalog</span>
+</h1>
+<span data-ru="Товаров: {{ products|length }}">{{ products|length }} ta mahsulot</span>
+</div>
+<div class="videohead">
+<h2>
+<span data-ru="Видео">Videoda</span>
+</h2>
+<a href="{{ c.instagram_url }}">Instagram ↗</a>
+</div>
+<div class="reelrail">{% for r in reels %}<a href="{{ r.url }}" target="_blank" rel="noopener">
+<img src="{{ r.cover }}" alt="{{ r.title }}">
+<b>▷</b>
+</a>{% endfor %}</div>
+<label class="search">
+<svg viewBox="0 0 24 24">
+<circle cx="10" cy="10" r="6"/>
+<path d="m15 15 6 6"/>
+</svg>
+<input id="findplant" type="search" placeholder="Nomi bo‘yicha qidirish" aria-label="Qidirish / Поиск">
+</label>
+<div class="tools">
+<button id="filters" aria-expanded="false">☷ <span data-ru="Фильтр">Filtr</span>
+</button>
+<div class="chips">
+<button data-cat="0" aria-pressed="true">
+<span data-ru="Все">Hammasi</span> {{ products|length }}</button>{% for cat in categories %}<button data-cat="{{ cat.id }}">
+<span data-ru="{{ cat.name_ru|default:cat.name }}">{{ cat.name }}</span> {{ cat.count }}</button>{% endfor %}</div>
+</div>
+<div id="extra" hidden>
+<label>
+<input id="saved" type="checkbox"> <span data-ru="Только избранные">Faqat sevimlilar</span>
+</label>
+</div>
+<div class="bar meta">
+<div>
+<span data-ru="Показано">Ko‘rsatilmoqda</span>: <output id="matchcount">
+</output>
+</div>
+<select id="sorting" aria-label="Saralash / Сортировка">
+<option value="id" data-ru="Сначала новые">Avval yangilari</option>
+<option value="price" data-ru="Сначала дешевле">Avval arzonlari</option>
+<option value="height" data-ru="Сначала высокие">Avval balandlari</option>
+</select>
+</div>
+<div class="plants">{% for p in products %}<article class="plant" data-id="{{ p.id }}" data-cat="{{ p.category.id }}" data-price="{{ p.price|default_if_none:'999999999' }}" data-height="{{ p.cm|stringformat:'f' }}">
+<div class="pic">
+<img alt="" loading="lazy" src="{{ p.image }}">
+<small>↕ {{ p.height }}</small>
+<button class="heart" aria-label="Sevimlilar / Избранное" aria-pressed="false">♡</button>
+</div>
+<div class="desc">
+<small>
+<span data-ru="{{ p.category.name_ru|default:p.category.name }}">{{ p.category.name }}</span>
+</small>
+<h2>
+<a class="openplant" href="#plant-{{ p.id }}">
+<span data-ru="{{ p.name_ru|default:p.name }}">{{ p.name }}</span>
+</a>
+</h2>
+<div class="price">{% if p.price != None %}<span data-ru="от ${{ p.price|floatformat:"-2" }}">${{ p.price|floatformat:"-2" }} dan</span>{% else %}<span data-ru="Договорная">Kelishiladi</span>{% endif %}<a href="{{ c.telegram_url }}" aria-label="Telegram">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path fill="currentColor" d="M2 10.5 22 3l-4 18-6.5-5-3.5 3 .6-6.5L18 6.5 7 12.3z"/>
+</svg>
+</a>
+</div>
+</div>
+</article>{% endfor %}</div>
+<p id="none" hidden>
+<span data-ru="Ничего не найдено">Mahsulot topilmadi</span>
+</p>
+</section>
+<section class="page" id="projects" hidden>
+<h1>
+<span data-ru="Наши проекты">Loyihalarimiz</span>
+</h1>
+<div class="project-list">{% for project in projects %}<article class="project-card">
+{% if project.before_image %}<div class="compare"><img src="{{ project.image }}" alt="{{ project.title }}"><div class="before"><img src="{{ project.before_image }}" alt="{{ project.title }}"></div><span class="before-label" data-ru="ДО">OLDIN</span><span class="after-label" data-ru="ПОСЛЕ">KEYIN</span><div class="divider"></div><input type="range" min="0" max="100" value="50" aria-label="Oldin va keyin / До и после"></div>{% else %}<img class="project-cover" src="{{ project.image }}" alt="{{ project.title }}">{% endif %}
+<h2><span data-ru="{{ project.title_ru|default:project.title }}">{{ project.title }}</span></h2>{% if project.location %}<p class="location">⌖ {{ project.location }}</p>{% endif %}<p>{{ project.description }}</p>
+{% if project.images %}<div class="project-gallery">{% for im in project.images %}<img src="{{ im.image }}" alt="{{ im.caption|default:project.title }}" loading="lazy">{% endfor %}</div>{% endif %}
+</article>{% empty %}<p data-ru="Проекты скоро появятся">Loyihalar tez orada qo‘shiladi</p>{% endfor %}</div></section>
+<section class="page" id="reels" hidden>
+<h1>
+<span data-ru="Наши Reels">Bizning Reels</span>
+</h1>
+<div class="grid">{% for r in reels %}<figure>
+<a href="{{ r.url }}">
+<img src="{{ r.cover }}" alt="{{ r.title }}">
+<figcaption>{{ r.title }} ▷ Instagram</figcaption>
+</a>
+</figure>{% endfor %}</div>
+</section>
+<section class="page" id="contact" hidden>
+<div class="visit">
+<h1>
+<span data-ru="Приезжайте в питомник">Pitomnikka keling</span>
+</h1>
+<div class="visitgrid">
+<div class="map">
+<a class="map-open" href="{% if c.map_url %}{{ c.map_url }}{% else %}https://www.google.com/maps/dir/?api=1&amp;destination={{ c.address|urlencode }}{% endif %}">
+<svg viewBox="0 0 24 24">
+<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0z"/>
+<circle cx="12" cy="10" r="2"/>
+</svg>
+<span data-ru="Открыть на карте">Xaritada ochish</span>
+</a>
+<iframe title="Qoyliq massiv-6" data-src="https://maps.google.com/maps?q={{ c.address|urlencode }}&amp;z=15&amp;output=embed" referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+<div class="visitinfo">
+<div class="vrow">
+<svg viewBox="0 0 24 24">
+<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0z"/>
+<circle cx="12" cy="10" r="2"/>
+</svg>
+<div>
+<small>
+<span data-ru="Адрес">Manzil</span>
+</small>
+<span>{{ c.address }}</span>
+</div>
+</div>
+<div class="vrow">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 6v6l4 2"/>
+</svg>
+<div>
+<small>
+<span data-ru="Часы работы">Ish vaqti</span>
+</small>{{ c.working_hours }}</div>
+</div>
+<div class="vrow">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 3l4 1 1 5-3 1c2 4 4 6 8 7l1-3 5 1 0 4c0 4-7 3-12-2S0 4 5 3z"/>
+</svg>
+<div>
+<small>
+<span data-ru="Телефон">Telefon</span>
+</small>
+<a href="tel:{{ c.phone|cut:' ' }}">{{ c.phone }}</a>
+<a href="tel:{{ c.second_phone|cut:' ' }}">{{ c.second_phone }}</a>
+</div>
+</div>
+<div class="actions">
+<a class="button" href="{% if c.map_url %}{{ c.map_url }}{% else %}https://www.google.com/maps/dir/?api=1&amp;destination={{ c.address|urlencode }}{% endif %}">
+<span data-ru="Построить маршрут">Yo‘nalish olish</span>
+</a>
+<a class="button outline" href="{{ c.telegram_url }}">Telegram</a>
+</div>
+</div>
+</div>
+</div>
+</section>{% for p in products %}<section id="plant-{{ p.id }}" class="itempage" hidden>
+<div class="itemlayout">
+<div class="itemgallery">
+<img class="cover" src="{{ p.image }}" alt="{{ p.name }}">
+<a class="backphoto" href="#catalog" aria-label="Katalog">‹</a>{% if p.images %}<div class="thumbs">
+<button aria-pressed="true">
+<img src="{{ p.image }}" alt="{{ p.name }}">
+</button>{% for im in p.images %}<button aria-pressed="false">
+<img src="{{ im.image }}" alt="{{ im.caption|default:p.name }}">
+</button>{% endfor %}</div>{% endif %}</div>
+<div class="itemcopy">
+<a href="#catalog" class="crumb">‹ <span data-ru="{{ p.category.name_ru|default:p.category.name }}">{{ p.category.name }}</span>
+</a>
+<h1>
+<span data-ru="{{ p.name_ru|default:p.name }}">{{ p.name }}</span>
+</h1>
+<div class="itemprice">{% if p.price != None %}<span data-ru="от ${{ p.price|floatformat:"-2" }}">${{ p.price|floatformat:"-2" }} dan</span>{% else %}<span data-ru="Договорная">Kelishiladi</span>{% endif %}{% if p.available %}<small data-ru="В наличии">Sotuvda bor</small>{% endif %}</div>
+<div class="actions">
+<a class="button" href="{{ c.telegram_url }}">
+<span data-ru="Написать в Telegram">Telegramda yozish</span>
+</a>
+<a class="button outline" href="tel:{{ c.phone|cut:' ' }}">
+<span data-ru="Позвонить">Qo‘ng‘iroq qilish</span>
+</a>
+</div>
+<div class="spec">
+<dl>
+<div>
+<dt>
+<span data-ru="Высота">Bo‘yi</span>
+</dt>
+<dd>{{ p.height }}</dd>
+</div>
+<div>
+<dt>
+<span data-ru="Происхождение">Kelib chiqishi</span>
+</dt>
+<dd>
+<span data-ru="{{ p.origin_ru|default:p.origin }}">{{ p.origin }}</span>
+</dd>
+</div>
+</dl>
+<h3>
+<span data-ru="Сравнение высоты">Bo‘y taqqoslash</span>
+</h3>
+<div class="measure">
+<span data-ru="Растение">O‘simlik</span>
+<i>
+<b style="width:{% if p.cm < 170 %}{% widthratio p.cm 170 100 %}{% else %}100{% endif %}%">
+</b>
+</i>
+<span>{{ p.height }}</span>
+</div>
+<div class="measure">
+<span data-ru="Человек">Odam</span>
+<i>
+<b style="width:{% if p.cm > 170 %}{% widthratio 170 p.cm 100 %}{% else %}100{% endif %}%">
+</b>
+</i>
+<span data-ru="1,7 м">1,7 m</span>
+</div>
+</div>
+<p class="itemtext">
+<span data-ru="{{ p.description_ru|default:p.description }}">{{ p.description }}</span>
+</p>
+</div>
+</div>
+</section>{% endfor %}</main>
+<nav class="dock">
+<a href="#home">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 10l9-7 9 7v10h-6v-7H9v7H3z"/>
+</svg>
+<span data-ru="Главная">Asosiy</span>
+</a>
+<a href="#catalog">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
+</svg>
+<span data-ru="Каталог">Katalog</span>
+</a>
+<a href="{{ c.telegram_url }}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M2 11L22 3l-4 18-6-5-3 3v-6l9-7-11 6z"/>
+</svg>Telegram</a>
+<a href="#projects">
+<svg viewBox="0 0 24 24">
+<path d="M3 5h8v14H3z M13 5h8v14h-8z"/>
+</svg>
+<span data-ru="Проекты">Loyihalar</span>
+</a>
+<a href="#contact">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 3l4 1 1 5-3 1c2 4 4 6 8 7l1-3 5 1 0 4c0 4-7 3-12-2S0 4 5 3z"/>
+</svg>
+<span data-ru="Контакты">Aloqa</span>
+</a>
+</nav>
+<script src="{% static 'frontend/app.js' %}">
+</script>
+</html>
