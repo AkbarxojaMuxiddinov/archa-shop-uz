@@ -1,5 +1,7 @@
 # Archa Shop UZ
 
+[Live website](https://archa-shop-uz.vercel.app) · [Admin panel](https://archa-shop-uz.vercel.app/admin/)
+
 A bilingual nursery catalog and landscape portfolio built with Django and Django REST Framework.
 
 Visitors can browse plants, search and filter the catalog, open product details, explore Instagram Reels, compare landscape photos before and after, and contact the nursery through Telegram or phone.
@@ -100,3 +102,5 @@ The tests cover catalog visibility, category filtering, search, image serializat
 ## Deployment configuration
 
 Local development uses SQLite and Django's development server. Configure `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0` and `DJANGO_ALLOWED_HOSTS` for deployment. Provide persistent media storage and static file serving for the chosen host.
+
+Vercel deployment uses a dedicated Neon PostgreSQL database and Vercel Blob for uploaded images. Configure DATABASE_URL, DJANGO_SECRET_KEY and BLOB_STORE_URL in the production environment. The build runs migrations and Vercel collects static files.

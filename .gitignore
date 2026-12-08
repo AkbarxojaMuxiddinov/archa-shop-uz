@@ -6,3 +6,7 @@ db.sqlite3
 media/
 staticfiles/
 .env
+
+.vercel
+.env*
+.venv*/

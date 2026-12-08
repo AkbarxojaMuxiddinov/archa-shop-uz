@@ -1,0 +1,15 @@
+[project]
+name = "archa-shop-uz"
+version = "1.0.0"
+dependencies = [
+    "Django==5.2.17",
+    "djangorestframework==3.18.1",
+    "Pillow==12.3.0",
+    "dj-database-url==2.3.0",
+    "psycopg[binary]==3.3.6",
+    "vercel==0.12.2",
+]
+requires-python = ">=3.12"
+
+[tool.vercel.scripts]
+build = "python manage.py migrate --noinput"
