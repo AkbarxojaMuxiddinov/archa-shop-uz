@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="uz">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Nodir Archa · Pitomnik</title>
 <link rel="stylesheet" href="{% static 'frontend/styles.css' %}">{% if c.favicon %}<link rel="icon" href="{{ c.favicon }}">{% endif %}<header>
 <div class="wrap">
@@ -366,6 +366,28 @@
 <span data-ru="Контакты">Aloqa</span>
 </a>
 </nav>
+<link rel="stylesheet" href="{% static 'frontend/assistant.css' %}">
+<details class="catalog-assistant" id="catalog-assistant">
+<summary>
+
+<span class="assistant-heading"><span class="garden-title"><em data-ru="Садовый советник">Bog‘bon bilan suhbat</em><b>AI</b></span><small><i></i><span data-ru="На основе каталога питомника">Pitomnik katalogi asosida</span></small></span>
+<span class="assistant-chevron" aria-hidden="true">⌃</span>
+</summary>
+<div class="assistant-body">
+<div class="assistant-messages" id="assistant-messages" role="log" aria-label="AI chat" aria-live="polite" aria-relevant="additions">
+<div class="chat-welcome"><h3 data-ru="Ваш сад начинается с идеи">Bog‘ingiz bir g‘oyadan boshlanadi</h3><p data-ru="Я AI-помощник. Помогу выбрать растения и разобраться в уходе.">Men AI yordamchiman. O‘simlik tanlash va parvarish bo‘yicha savol bering.</p></div>
+</div>
+<div class="assistant-suggestions"><button type="button" data-prompt="shade" data-ru="Для тенистого двора">Soyali hovli uchun</button><button type="button" data-prompt="care" data-ru="Уход за хвойными">Archa parvarishi</button></div>
+<form id="assistant-form" action="{% url 'assistant' %}">
+{% csrf_token %}
+<label class="chat-sr-only" for="assistant-question" data-ru="Ваш вопрос">Savolingiz</label>
+<div class="assistant-input"><textarea id="assistant-question" name="question" rows="1" maxlength="500" required placeholder="Savolingizni yozing…"></textarea><button type="submit" aria-label="Yuborish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></button></div>
+<div class="assistant-footnote"><span data-ru="AI может ошибаться. Уточняйте важные рекомендации.">AI xato qilishi mumkin. Muhim maslahatlarni aniqlashtiring.</span><span id="assistant-count">0/500</span></div>
+</form>
+</div>
+</details>
+
 <script src="{% static 'frontend/app.js' %}">
 </script>
+<script src="{% static 'frontend/assistant.js' %}" defer></script>
 </html>

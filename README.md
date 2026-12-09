@@ -2,9 +2,15 @@
 
 [Live website](https://archa-shop-uz.vercel.app) · [Admin panel](https://archa-shop-uz.vercel.app/admin/)
 
-A bilingual nursery catalog and landscape portfolio built with Django and Django REST Framework.
+A bilingual nursery catalog and landscape portfolio with a Gemini-powered AI garden advisor, built with Django and Django REST Framework.
 
 Visitors can browse plants, search and filter the catalog, open product details, explore Instagram Reels, compare landscape photos before and after, and contact the nursery through Telegram or phone.
+
+## AI garden advisor
+
+Visitors can ask which plants suit their garden or how to care for them. Django sends the question and catalog context to Google Gemini. The assistant uses the visitor’s language and draws product recommendations from the nursery catalog.
+
+For local use, run `python setup_gemini.py` and enter your own API key and model name. On a host, set `GEMINI_API_KEY` and `GEMINI_MODEL` as server environment variables.
 
 ## Screenshots
 

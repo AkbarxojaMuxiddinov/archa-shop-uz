@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -89,3 +90,12 @@ if os.environ.get("VERCEL"):
         "default": {"BACKEND": "catalog.blob_storage.BlobStorage"},
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     }
+
+
+gemini_config = {}
+gemini_config_path = BASE_DIR / ".gemini-local.json"
+if not os.environ.get("VERCEL") and gemini_config_path.exists():
+    gemini_config = json.loads(gemini_config_path.read_text(encoding="utf-8"))
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or gemini_config.get("api_key", "")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or gemini_config.get("model", "")

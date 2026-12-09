@@ -1,6 +1,10 @@
 from django.shortcuts import get_object_or_404
 from rest_framework.generics import RetrieveAPIView
 from rest_framework.viewsets import ReadOnlyModelViewSet
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.db.models import Q
+from .ai_service import ask_gemini
 
 from .models import Category, Company, Product, Project, Reel, Service
 from .serializers import CategorySerializer, CompanySerializer, ProductSerializer, ProjectSerializer, ReelSerializer, ServiceSerializer
@@ -56,3 +60,62 @@ class CompanyView(RetrieveAPIView):
 
     def get_object(self):
         return get_object_or_404(Company, pk=Company.objects.values_list("pk", flat=True).first())
+
+
+class AssistantView(APIView):
+    def post(self, request):
+        question = request.data.get("question")
+
+        if not isinstance(question, str) or not question.strip():
+            return Response(
+                {"error": "Savolingizni yozing."},
+                status=400,
+            )
+
+        question = question.strip()
+
+        if len(question) > 500:
+            return Response(
+                {"error": "Savol 500 belgidan oshmasin."},
+                status=400,
+            )
+
+        products = list(
+            Product.objects.filter(
+                is_active=True,
+                category__is_active=True,
+            )
+            .select_related("category")
+            .order_by("name")[:40]
+        )
+
+        catalog = [
+            {
+                "name": product.name,
+                "name_ru": product.name_ru,
+                "category": product.category.name,
+                "description": product.description[:1500],
+                "height": product.height,
+                "price": (
+                    str(product.price)
+                    if product.price is not None
+                    else None
+                ),
+                "available": product.available,
+                "care": product.care,
+            }
+            for product in products
+        ]
+
+        try:
+            answer = ask_gemini(question, catalog)
+        except ValueError as error:
+            return Response(
+                {"error": str(error)},
+                status=503,
+            )
+
+        return Response({
+            "answer": answer,
+            "products": [],
+        })

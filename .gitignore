@@ -10,3 +10,4 @@ staticfiles/
 .vercel
 .env*
 .venv*/
+.gemini-local.json
