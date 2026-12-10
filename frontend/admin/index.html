@@ -1,12 +1,20 @@
-{% extends "admin/base_site.html" %}
-{% load i18n %}
-{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% extends "admin/index.html" %}
+{% block bodyclass %}{{ block.super }} dashboard studio{% endblock %}
 {% block content_title %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
 {% block content %}
-<div class="studio-intro"><p>NODIR ARCHA</p><h1>Saytingizni boshqaring</h1><span>Mahsulotlar, suratlar va aloqa ma’lumotlari bir joyda.</span><a href="/" class="studio-site">Saytni ko‘rish ↗</a></div>
+<section class="studio-intro">
+<div><p>NODIR ARCHA</p><h1>Saytingizni boshqaring</h1><span>Mahsulotlar, bosh sahifa tugmalari va aloqa ma’lumotlari bir joyda.</span></div>
+<a href="/" target="_blank" rel="noopener" class="studio-site">Saytni ochish ↗</a>
+</section>
 <div class="studio-grid">
-{% for app in app_list %}{% for model in app.models %}
-<article class="studio-card"><span class="studio-mark" aria-hidden="true">↗</span><h2>{% if model.admin_url %}<a href="{{ model.admin_url }}">{% if model.object_name == "Company" %}Sayt rasmlari va aloqa{% elif model.object_name == "Product" %}Mahsulotlar{% elif model.object_name == "Category" %}Kategoriyalar{% elif model.object_name == "Project" %}Loyihalar{% elif model.object_name == "Reel" %}Bizning Reels{% elif model.object_name == "Service" %}Xizmatlar{% elif model.object_name == "User" %}Foydalanuvchilar{% elif model.object_name == "Group" %}Ruxsat guruhlari{% else %}{{ model.name }}{% endif %}</a>{% else %}{% if model.object_name == "Company" %}Sayt rasmlari va aloqa{% elif model.object_name == "Product" %}Mahsulotlar{% elif model.object_name == "Category" %}Kategoriyalar{% elif model.object_name == "Project" %}Loyihalar{% elif model.object_name == "Reel" %}Bizning Reels{% elif model.object_name == "Service" %}Xizmatlar{% elif model.object_name == "User" %}Foydalanuvchilar{% elif model.object_name == "Group" %}Ruxsat guruhlari{% else %}{{ model.name }}{% endif %}{% endif %}</h2><div>{% if model.admin_url %}<a href="{{ model.admin_url }}">Ochish</a>{% endif %}{% if model.add_url %}<a class="studio-add" href="{{ model.add_url }}">+ Qo‘shish</a>{% endif %}</div></article>
+{% for app in app_list reversed %}{% for model in app.models %}
+<article class="studio-card">
+<span class="studio-mark" aria-hidden="true">{% if model.object_name == "Product" %}🌲{% elif model.object_name == "HomeLink" %}☰{% elif model.object_name == "Company" %}⚙{% elif model.object_name == "Category" %}❖{% else %}☺{% endif %}</span>
+<h2>{% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}</h2>
+<p>{% if model.object_name == "Product" %}O‘simliklar, narxlar, bo‘yi va rasmlari.{% elif model.object_name == "HomeLink" %}Bosh sahifadagi tugmalar: matni, rasmi, tartibi va qayerga olib borishi.{% elif model.object_name == "Company" %}Logotip, telefon, manzil, Telegram, Instagram va YouTube havolalari.{% elif model.object_name == "Category" %}Katalogdagi bo‘limlar.{% else %}Admin panelga kira oladiganlar.{% endif %}</p>
+<div>{% if model.admin_url %}<a class="studio-open" href="{{ model.admin_url }}">Ochish →</a>{% endif %}{% if model.add_url %}<a class="studio-add" href="{{ model.add_url }}">+ Qo‘shish</a>{% endif %}</div>
+</article>
 {% endfor %}{% empty %}<p>Hisobingiz uchun boshqaruv ruxsatlari berilmagan.</p>{% endfor %}
 </div>
 {% endblock %}

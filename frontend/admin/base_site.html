@@ -1,6 +1,9 @@
 {% extends "admin/base.html" %}
 {% load static %}
 {% block title %}{{ title }} · Nodir Archa{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'frontend/admin.css' %}">{% endblock %}
-{% block extrahead %}{{ block.super }}<script src="{% static 'frontend/admin.js' %}" defer></script>{% endblock %}
-{% block branding %}<div id="site-name"><a class="admin-brand" href="{% url 'admin:index' %}"><img src="{% static 'frontend/admin-logo.webp' %}" alt="Nodir Archa"><span>Boshqaruv paneli</span></a></div>{% endblock %}
+{% block extrahead %}{{ block.super }}<meta name="theme-color" content="#183a2a"><script src="{% static 'frontend/admin.js' %}" defer></script>{% endblock %}
+{% block branding %}<div id="site-name"><a class="admin-brand" href="{% url 'admin:index' %}"><span class="admin-logo"><img src="{% static 'frontend/logo-round.webp' %}" alt="Nodir Archa"></span><span class="admin-title">Boshqaruv paneli</span></a></div>{% endblock %}
+{% block welcome-msg %}<span class="admin-hello">Salom, <strong>{% firstof user.get_short_name user.get_username %}</strong></span>{% endblock %}
+{% block userlinks %}<a class="admin-pill" href="/" target="_blank" rel="noopener">Saytni ko‘rish ↗</a>{% if user.has_usable_password %}<a class="admin-pill" href="{% url 'admin:password_change' %}">Parol</a>{% endif %}<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button class="admin-pill" type="submit">Chiqish</button></form>{% endblock %}

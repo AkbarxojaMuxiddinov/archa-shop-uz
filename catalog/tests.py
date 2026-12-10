@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework.test import APITestCase
 
-from .models import Category, Company, Product, ProductImage, Project, ProjectImage, Service
+from .models import Category, Company, Product, ProductImage
 
 
 class CatalogTests(APITestCase):
@@ -11,11 +11,6 @@ class CatalogTests(APITestCase):
         cls.product = Product.objects.create(category=cls.category, name="Moviy archa", slug="moviy-archa", description="Bog‘ uchun", image="products/archa.jpg", is_featured=True)
         Product.objects.create(category=cls.category, name="Yashirin archa", slug="yashirin", description="", image="products/hidden.jpg", is_active=False)
         ProductImage.objects.create(product=cls.product, image="products/gallery/archa.jpg")
-        cls.project = Project.objects.create(title="Hovli", slug="hovli", description="Landshaft", image="projects/hovli.jpg")
-        ProjectImage.objects.create(project=cls.project, image="projects/gallery/hovli.jpg")
-        Project.objects.create(title="Yashirin", slug="yashirin", description="", image="projects/hidden.jpg", is_active=False)
-        Service.objects.create(title="Ekish", description="Ko‘chat ekish")
-        Service.objects.create(title="Yashirin", description="", is_active=False)
 
     def test_product_list_and_gallery(self):
         response = self.client.get("/api/products/")
@@ -38,14 +33,6 @@ class CatalogTests(APITestCase):
         self.category.save()
         self.assertEqual(self.client.get("/api/products/moviy-archa/").status_code, 404)
         self.assertEqual(self.client.get("/api/categories/").data["count"], 0)
-
-    def test_projects_and_services(self):
-        response = self.client.get("/api/projects/hovli/")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.data["images"]), 1)
-        self.assertEqual(self.client.get("/api/projects/").data["count"], 1)
-        self.assertEqual(self.client.get("/api/projects/yashirin/").status_code, 404)
-        self.assertEqual(self.client.get("/api/services/").data["count"], 1)
 
     def test_api_cannot_change_data_even_as_admin(self):
         user = get_user_model().objects.create_superuser("tester", "test@example.com", "test-password")

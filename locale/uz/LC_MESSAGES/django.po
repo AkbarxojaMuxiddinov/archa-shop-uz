@@ -1,0 +1,236 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uz\n"
+
+msgid "%(full_result_count)s total"
+msgstr "jami %(full_result_count)s"
+
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s tadan 0 tasi tanlandi"
+
+msgid "A user with that username already exists."
+msgstr "Bunday login band."
+
+msgid "Action"
+msgstr "Amal"
+
+msgid "Add %(name)s"
+msgstr "Qo‘shish"
+
+msgid "Add %s"
+msgstr "Yangi: %s"
+
+msgid "Added."
+msgstr "Qo‘shildi."
+
+msgid "Added:"
+msgstr "Qo‘shildi:"
+
+msgid "Change %s"
+msgstr "Tahrirlash: %s"
+
+msgid "Change history: %s"
+msgstr "O‘zgarishlar tarixi: %s"
+
+msgid "Change my password"
+msgstr "Parolni o‘zgartirish"
+
+msgid "Changed {fields}."
+msgstr "O‘zgartirildi: {fields}."
+
+msgid "Changed:"
+msgstr "O‘zgartirildi:"
+
+msgid "Clear all filters"
+msgstr "Filtrlarni tozalash"
+
+msgid "Clear selection"
+msgstr "Tanlovni bekor qilish"
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid "Confirm password:"
+msgstr "Parolni tasdiqlang:"
+
+msgid "Date/time"
+msgstr "Sana va vaqt"
+
+msgid "Delete multiple objects"
+msgstr "Bir nechtasini o‘chirish"
+
+msgid "Deleted:"
+msgstr "O‘chirildi:"
+
+msgid "Designates whether the user can log into this admin site."
+msgstr "Admin panelga kira oladimi."
+
+msgid "Go"
+msgstr "Bajarish"
+
+msgid "Hide counts"
+msgstr "Sonini yashirish"
+
+msgid "History"
+msgstr "Tarix"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Log in"
+msgstr "Kirish"
+
+msgid "Log in again"
+msgstr "Qayta kirish"
+
+msgid "Logged out"
+msgstr "Chiqildi"
+
+msgid "New password:"
+msgstr "Yangi parol:"
+
+msgid "No action selected."
+msgstr "Amal tanlanmadi."
+
+msgid "No fields changed."
+msgstr "Hech narsa o‘zgarmadi."
+
+msgid "No, take me back"
+msgstr "Yo‘q, orqaga"
+
+msgid "None available"
+msgstr "Hech narsa yo‘q"
+
+msgid "Objects"
+msgstr "Obyektlar"
+
+msgid "Old password"
+msgstr "Eski parol"
+
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+msgid "Password (again)"
+msgstr "Parol (yana)"
+
+msgid "Password change"
+msgstr "Parolni o‘zgartirish"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Majburiy. 150 belgigacha: harf, raqam va @/./+/-/_."
+
+msgid "Save and add another"
+msgstr "Saqlab, yana qo‘shish"
+
+msgid "Save and continue editing"
+msgstr "Saqlab, tahrirda qolish"
+
+msgid "Save and view"
+msgstr "Saqlab, ko‘rish"
+
+msgid "Save as new"
+msgstr "Yangi sifatida saqlash"
+
+msgid "Select %s to change"
+msgstr "%s"
+
+msgid "Select %s to view"
+msgstr "%s"
+
+msgid "Show all"
+msgstr "Hammasi"
+
+msgid "Show counts"
+msgstr "Sonini ko‘rsatish"
+
+msgid "Specific permissions for this user."
+msgstr "Shu foydalanuvchiga beriladigan ruxsatlar."
+
+msgid "Start typing to filter…"
+msgstr "Qidirish…"
+
+msgid "Successfully deleted %(count)d %(items)s."
+msgstr "%(count)d ta o‘chirildi."
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} “{obj}” qo‘shildi."
+
+msgid "The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr "{name} “{obj}” qo‘shildi. Quyida yana tahrirlashingiz mumkin."
+
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} “{obj}” saqlandi."
+
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” saqlandi. Quyida yana tahrirlashingiz mumkin."
+
+msgid "This password is entirely numeric."
+msgstr "Parol faqat raqamdan iborat bo‘lmasin."
+
+msgid "This password is too common."
+msgstr "Bu parol juda oddiy."
+
+msgid "Toggle sorting"
+msgstr "Saralash"
+
+msgid "Unknown content"
+msgstr "Noma’lum"
+
+msgid "User"
+msgstr "Foydalanuvchi"
+
+msgid "View %s"
+msgstr "Ko‘rish: %s"
+
+msgid "Yes, I’m sure"
+msgstr "Ha, o‘chirilsin"
+
+msgid "You may edit it again below."
+msgstr "Quyida yana tahrirlashingiz mumkin."
+
+msgid "Your password was changed."
+msgstr "Parolingiz o‘zgartirildi."
+
+msgid "active"
+msgstr "faol"
+
+msgid "date joined"
+msgstr "qo‘shilgan sana"
+
+msgid "email address"
+msgstr "email"
+
+msgid "first name"
+msgstr "ism"
+
+msgid "group"
+msgstr "guruh"
+
+msgid "groups"
+msgstr "guruhlar"
+
+msgid "last name"
+msgstr "familiya"
+
+msgid "permissions"
+msgstr "ruxsatlar"
+
+msgid "staff status"
+msgstr "admin panelga kirish"
+
+msgid "superuser status"
+msgstr "to‘liq huquq"
+
+msgid "user"
+msgstr "foydalanuvchi"
+
+msgid "user permissions"
+msgstr "ruxsatlar"
+
+msgid "username"
+msgstr "login"
+
+msgid "users"
+msgstr "foydalanuvchilar"
+
