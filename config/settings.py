@@ -32,7 +32,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = "config.urls"
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
-    "DIRS": [BASE_DIR / "frontend"],
+    "DIRS": [],
     "APP_DIRS": True,
     "OPTIONS": {
         "context_processors": [
@@ -57,7 +57,6 @@ LANGUAGE_CODE = "uz"
 TIME_ZONE = "Asia/Tashkent"
 USE_I18N = True
 USE_TZ = True
-STATICFILES_DIRS = [BASE_DIR / "frontend" / "static"]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"

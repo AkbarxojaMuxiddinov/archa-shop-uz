@@ -3,12 +3,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-
-from catalog.pages import homepage
-
-
 urlpatterns = [
-    path("", homepage, name="homepage"),
     path("admin/", admin.site.urls),
     path("api/", include("catalog.urls")),
 ]
