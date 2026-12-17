@@ -1,9 +1,10 @@
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.models import Group
 from django.db import models
 from django.utils.html import format_html
 
-from .models import Category, Company, HomeLink, Product, ProductImage
+from .models import Category, Company, HomeLink, Product, ProductImage, height_in_cm
 from .widgets import ImagePreviewInput
 
 
@@ -36,9 +37,38 @@ class CategoryAdmin(ImageAdmin):
     prepopulated_fields = {"slug": ("name",)}
 
 
+class ProductForm(forms.ModelForm):
+    height = forms.CharField(
+        label="O‘simlik bo‘yi (sm)", required=False, max_length=100,
+        help_text="Masalan, 170 sm uchun 170 kiriting. 1,7 m ham qabul qilinadi.",
+    )
+
+    class Meta:
+        model = Product
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        cm = height_in_cm(self.instance.height)
+        if cm:
+            self.initial["height"] = format(cm.normalize(), "f")
+
+    def clean_height(self):
+        value = self.cleaned_data["height"]
+        if not value:
+            return value
+        if value[-1].isdigit():
+            value += " sm"
+        cm = height_in_cm(value)
+        if cm is None or not 0 < cm <= 100000 or cm.as_tuple().exponent < -2:
+            raise forms.ValidationError("Bo‘yni 170 yoki 1,7 m shaklida kiriting.")
+        return format(cm.normalize(), "f") + " sm"
+
+
 @admin.register(Product)
 class ProductAdmin(ImageAdmin):
-    list_display = ("thumbnail", "name", "category", "price", "available", "is_active")
+    form = ProductForm
+    list_display = ("thumbnail", "name", "category", "price", "currency", "available", "is_active")
     list_display_links = ("thumbnail", "name")
     list_editable = ("available", "is_active")
     list_filter = ("category", "available", "is_active")
@@ -47,7 +77,7 @@ class ProductAdmin(ImageAdmin):
     inlines = (ProductImageInline,)
     fieldsets = (
         ("Mahsulot", {"fields": (("name", "name_ru"), "slug", "category", "image")}),
-        ("Narx va xususiyatlar", {"fields": ("price", "height", ("origin", "origin_ru"), "available")}),
+        ("Narx va xususiyatlar", {"fields": ("price", "currency", "height", "person_height", ("origin", "origin_ru"), "available")}),
         ("Tavsif va parvarish", {"fields": ("description", "description_ru", "care")}),
         ("Saytda ko‘rsatish", {"fields": ("is_active", "is_featured")}),
     )

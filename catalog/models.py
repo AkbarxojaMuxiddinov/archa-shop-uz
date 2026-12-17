@@ -1,3 +1,6 @@
+import re
+from decimal import Decimal
+
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -18,6 +21,16 @@ class Category(models.Model):
         return self.name
 
 
+def height_in_cm(value):
+    match = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*(sm|cm|см|m|м)?\s*", value.lower())
+    if not match:
+        return None
+    amount = Decimal(match[1].replace(",", "."))
+    if match[2] in ("sm", "cm", "см"):
+        return amount
+    return amount * 100
+
+
 class Product(models.Model):
     name = models.CharField("Nomi", max_length=150)
     name_ru = models.CharField("Ruscha nomi", max_length=200, blank=True)
@@ -25,6 +38,13 @@ class Product(models.Model):
     category = models.ForeignKey(Category, verbose_name="Kategoriya", on_delete=models.PROTECT, related_name="products")
     image = models.ImageField("Asosiy rasm", upload_to="products/")
     price = models.DecimalField("Narxi", max_digits=12, decimal_places=2, blank=True, null=True, validators=[MinValueValidator(0)])
+    currency = models.CharField(
+        "Valyuta", max_length=3, choices=[("USD", "Dollar ($)"), ("UZS", "So‘m (UZS)")],
+        default="USD", db_default="USD",
+    )
+    person_height = models.PositiveSmallIntegerField(
+        "Odam bo‘yi (sm)", default=170, db_default=170, validators=[MinValueValidator(1)],
+    )
     height = models.CharField("Bo‘yi", max_length=100, blank=True)
     origin = models.CharField("Kelib chiqishi", max_length=200, blank=True)
     origin_ru = models.CharField("Kelib chiqishi (ruscha)", max_length=200, blank=True)

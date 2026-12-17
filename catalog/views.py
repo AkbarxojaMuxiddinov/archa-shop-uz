@@ -1,8 +1,10 @@
 from django.shortcuts import get_object_or_404
+from rest_framework import status
 from rest_framework.generics import RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ReadOnlyModelViewSet
+from PIL import Image, UnidentifiedImageError
 
 from .ai_service import ask_gemini
 from .models import Category, Company, Product
@@ -49,6 +51,33 @@ class AssistantView(APIView):
         if len(question) > 500:
             return Response({"error": "Savol 500 belgidan oshmasin."}, status=400)
 
+
+        image = request.FILES.get("image")
+        image_mime = None
+
+        if image is not None:
+            if image.size > 4 * 1024 * 1024:
+                return Response({"error": "Rasm 4 mb dan oshmasin."}, status=400)
+
+            formats = {"JPEG":  "image/jpeg", "PNG": "image/png", "WEBP": "image/webp"}
+
+
+            try:
+                with Image.open(image) as photo:
+                    image_mime = formats.get(photo.format)
+                    if image_mime is None:
+                        return Response({"error": "JPG, PNG yoki WebP rasm tanlang."},status=400)
+                    if photo.width * photo.height > 25_000_000:
+                        return Response({"error": "Rasm o‘lchamini kichraytirib yuboring."}, status=400)
+
+                    photo.verify()
+            except(UnidentifiedImageError, OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+                return Response({"error": "Rasmni o‘qib bo‘lmadi."}, status=400)
+
+            image.seek(0)
+
+
+
         products = Product.objects.filter(is_active=True, category__is_active=True).select_related("category").order_by("name")[:40]
         catalog = [
             {
@@ -57,6 +86,7 @@ class AssistantView(APIView):
                 "category": product.category.name,
                 "description": product.description[:1500],
                 "height": product.height,
+                "currency": product.currency,
                 "price": str(product.price) if product.price is not None else None,
                 "available": product.available,
                 "care": product.care,
@@ -65,7 +95,7 @@ class AssistantView(APIView):
         ]
 
         try:
-            answer = ask_gemini(question, catalog)
+            answer = ask_gemini(question, catalog, image, image_mime)
         except ValueError as error:
             return Response({"error": str(error)}, status=503)
         return Response({"answer": answer, "products": []})

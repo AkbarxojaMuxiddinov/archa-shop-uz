@@ -21,7 +21,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ("id", "category", "name", "name_ru", "slug", "description", "description_ru", "origin", "origin_ru", "available", "image", "images", "price", "height", "care", "is_featured")
+        fields = ("id", "category", "name", "name_ru", "slug", "description", "description_ru", "origin", "origin_ru", "available", "image", "images", "price", "currency", "person_height", "height", "care", "is_featured")
 
 
 class CompanySerializer(serializers.ModelSerializer):

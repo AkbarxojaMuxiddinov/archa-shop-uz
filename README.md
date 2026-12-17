@@ -4,7 +4,7 @@ Backend for a plant nursery catalog, built with Django and Django REST Framework
 
 ## Features
 
-- Categories and products with bilingual Uzbek and Russian fields, prices, height, origin, care notes and photo galleries
+- Categories and products with bilingual Uzbek and Russian fields, USD or UZS prices, plant and reference heights, origin, care notes and photo galleries
 - Admin-managed home page buttons: title, Russian text, image, order and destination
 - Site settings for contacts, social links and the map in a single record
 - Read-only REST API with filtering, search, ordering and pagination
@@ -24,11 +24,15 @@ Python · Django · Django REST Framework · PostgreSQL · Vercel Blob · Gemini
 | `GET /api/products/<slug>/` | Product details and gallery |
 | `GET /api/categories/` | Active categories |
 | `GET /api/company/` | Contact information |
-| `POST /api/assistant/` | Ask the AI garden advisor: `{"question": "..."}` |
+| `POST /api/assistant/` | Send a question as JSON or attach a garden photo using multipart form data |
 
 ## AI garden advisor
 
-Django sends the question together with catalog data to Google Gemini. The advisor answers in the user's language and recommends only products that exist in the catalog.
+The advisor uses Google Gemini to suggest plants from the nursery catalog. A customer can upload a photo of their yard and ask where to plant conifers. Gemini returns written suggestions based on visible features such as paths and open areas.
+
+Send `question` as JSON for text requests. For photos, send `multipart/form-data` with a required `question` (up to 500 characters) and an `image` (JPEG, PNG or WebP, up to 4 MiB and 25 megapixels). Django validates the image and sends it to Gemini with the question and up to 40 active catalog entries. Use a model that accepts images.
+
+I used AI coding tools during development to help implement features, debug API requests and test the application.
 
 Set `GEMINI_API_KEY` and `GEMINI_MODEL` as environment variables, or create `.gemini-local.json` for local use:
 

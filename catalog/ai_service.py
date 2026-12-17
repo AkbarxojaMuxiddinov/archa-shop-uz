@@ -2,11 +2,12 @@ import json
 from urllib.error import HTTPError,URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+import base64
 
 from django.conf import settings
 
 
-def ask_gemini(question, catalog):
+def ask_gemini(question, catalog, image=None, image_mime=None):
     if not settings.GEMINI_API_KEY or not settings.GEMINI_MODEL:
         raise ValueError("Gemini kaliti yoki model nomi sozlanmagan!")
 
@@ -41,6 +42,23 @@ def ask_gemini(question, catalog):
             "maxOutputTokens": 800,
         },
     }
+
+    if image is not None:
+        parts = payload["contents"][0]["parts"]
+        parts.append({
+            "inline_data": {
+                "mime_type": image_mime,
+                "data": base64.b64encode(image.read()).decode("ascii"),
+            }
+        })
+        payload["systemInstruction"]["parts"].append({
+            "text": (
+                "Hovli suratida ko‘rinadigan yo‘lak, devor va bo‘sh joylarga qarab "
+                "archalarni qayerga joylashtirish mumkinligini tasvirlang. "
+                "Ekishdan keyin hovli qanday ko‘rinishini sodda tilda tushuntiring. "
+                "Suratdan aniq masofa yoki o‘lchamni taxmin qilmang."
+            )
+        })
 
     model = quote(settings.GEMINI_MODEL, safe='')
     url = (
