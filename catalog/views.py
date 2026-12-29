@@ -51,7 +51,6 @@ class AssistantView(APIView):
         if len(question) > 500:
             return Response({"error": "Savol 500 belgidan oshmasin."}, status=400)
 
-
         image = request.FILES.get("image")
         image_mime = None
 
@@ -60,7 +59,6 @@ class AssistantView(APIView):
                 return Response({"error": "Rasm 4 mb dan oshmasin."}, status=400)
 
             formats = {"JPEG":  "image/jpeg", "PNG": "image/png", "WEBP": "image/webp"}
-
 
             try:
                 with Image.open(image) as photo:
@@ -75,8 +73,6 @@ class AssistantView(APIView):
                 return Response({"error": "Rasmni o‘qib bo‘lmadi."}, status=400)
 
             image.seek(0)
-
-
 
         products = Product.objects.filter(is_active=True, category__is_active=True).select_related("category").order_by("name")[:40]
         catalog = [
@@ -97,4 +93,4 @@ class AssistantView(APIView):
             answer = ask_gemini(question, catalog, image, image_mime)
         except ValueError as error:
             return Response({"error": str(error)}, status=503)
-        return Response({"answer": answer, "products": []})
+        return Response({"answer": answer})
