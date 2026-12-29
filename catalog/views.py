@@ -84,12 +84,11 @@ class AssistantView(APIView):
                 "name": product.name,
                 "name_ru": product.name_ru,
                 "category": product.category.name,
-                "description": product.description[:1500],
+                "description": product.description[:500],
                 "height": product.height,
                 "currency": product.currency,
                 "price": str(product.price) if product.price is not None else None,
                 "available": product.available,
-                "care": product.care,
             }
             for product in products
         ]
