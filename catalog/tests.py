@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from unittest.mock import patch
 from rest_framework.test import APITestCase
 
 from .models import Category, Company, Product, ProductImage
@@ -50,3 +51,17 @@ class CatalogTests(APITestCase):
         response = self.client.get("/api/company/")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["name"], "Nodir Archa")
+
+    def test_assistant_rejects_empty_question_without_calling_ai(self):
+        with patch("catalog.views.ask_gemini") as ask:
+            response = self.client.post("/api/assistant/", {"question": "   "}, format="json")
+        self.assertEqual(response.status_code, 400)
+        ask.assert_not_called()
+
+    def test_assistant_only_sends_active_products_to_ai(self):
+        with patch("catalog.views.ask_gemini", return_value="Moviy archa mos keladi") as ask:
+            response = self.client.post("/api/assistant/", {"question": "Qaysi archa mos?"}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["answer"], "Moviy archa mos keladi")
+        catalog = ask.call_args.args[1]
+        self.assertEqual([item["name"] for item in catalog], ["Moviy archa"])
